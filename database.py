@@ -1,8 +1,9 @@
 import sqlite3 as sql
+import pprint
 class Database:
-    def __init__(self,name,data_instance,*tables):
+    def __init__(self,database_name,data_instance,*tables):
         self.data = data_instance
-        self.conn = sql.connect(name)
+        self.conn = sql.connect(database_name)
         self.cursor = self.conn.cursor()
 
         for name, columns in tables:
@@ -17,6 +18,6 @@ class Database:
             self.cursor.execute(self.query)
         self.conn.commit()
     def Write_Database(self):
-        print(self.data.alertlist)
-        print(self.data.incidentlist)
-        print(self.data.ioclist)
+        pprint.pprint(len(self.data.alertlist))
+        pprint.pprint(len(self.data.incidentlist))
+        pprint.pprint(len(self.data.ioclist))

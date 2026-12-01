@@ -2,7 +2,6 @@ import requests
 import datetime;import time
 import os
 from dotenv import load_dotenv
-import pprint
 class DataGrab:
     def __init__(self):
         load_dotenv(dotenv_path=".env")
@@ -26,14 +25,15 @@ class DataGrab:
                     response = requests.get(url,headers={"Authorization": f"Bearer {self.token}"})
                     if response.status_code != 200:
                         print(f"[Error] API returned {response.status_code}")
+                        pass
                     self.response = response.json()#Needs to swap to json here to recieve status code
                     self.Create_List()
                     self.next_link = self.response.get("@odata.nextLink")
                     if self.next_link:
                         url = f"{self.link}{self.next_link}"
                     else:
-                        url = None
-                    time.sleep(1.5)
+                        url = 0
+                    time.sleep(2.5)
             else:
                 print(f"[Error] Maximum tries of {attempts} reached")
         except Exception as error:
@@ -55,6 +55,4 @@ class DataGrab:
                 alert.get("firstActivity","")])
                 for entity_type, entity_values in alert["entities"].items():
                     for item in entity_values:
-                        self.ioclist.append([incident.get("incidentId",""),
-                        entity_type,
-                        item])
+                        self.ioclist.append([incident.get("incidentId",""),entity_type, item])
