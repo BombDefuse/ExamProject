@@ -7,15 +7,21 @@ class Database:
         self.cursor = self.conn.cursor()
 
         for name, columns in tables:
-            self.query = f"""
+            if name == "ioc":
+                self.query = f"""
+                CREATE TABLE IF NOT EXISTS {name} (
+                    {', '.join(f'{col} TEXT NOT NULL' for col in columns)})"""
+                print(f"Created table: {name}")
+                print(self.query)
+                self.cursor.execute(self.query)
+            else:
+                self.query = f"""
                 CREATE TABLE IF NOT EXISTS {name} (
                     {', '.join(f'{col} TEXT NOT NULL' for col in columns)},
-                    UNIQUE ({', '.join(columns)})
-                )
-            """
-            print(f"Created table: {name}")
-            print(self.query)
-            self.cursor.execute(self.query)
+                    UNIQUE ({', '.join(columns)}))"""
+                print(f"Created table: {name}")
+                print(self.query)
+                self.cursor.execute(self.query)
         self.conn.commit()
     def Write_Database(self):
         pprint.pprint(len(self.data.alertlist))
