@@ -1,5 +1,5 @@
 import requests
-import datetime;import time
+import time
 import os
 from dotenv import load_dotenv
 class DataGrab:
@@ -21,10 +21,10 @@ class DataGrab:
         try:
             url = f"{self.link}/api/incidents?$top=100&$skip=0"
             while url:
-                for _ in range(4):
+                for attempt in range(1,4):
                     response = requests.get(url,headers={"Authorization": f"Bearer {self.token}"})
                     if response.status_code != 200:
-                        print(f"[Error] API returned {response.status_code}")
+                        print(f"[Error] API returned {response.status_code} retrying attempt {attempt} of 3")
                     else:
                         break
                 self.response = response.json()#Needs to swap to json here to recieve status code
@@ -39,9 +39,8 @@ class DataGrab:
             print(f"[Error] {error}")
 
     def Create_List(self):
-        # self.timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         for incident in self.response["value"]:
-            self.incidentlist.append([incident.get("incidentId",""),
+            self.incidentlist.append([incident.get("incidentId"),
             incident.get("incidentName"),
             incident.get("severity",""),
             incident.get("status",""),
