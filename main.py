@@ -3,9 +3,9 @@ from database import Database
 data = Data()
 db = Database(
     "mandatory.db",data,
-     ("incidents", ["incidentId","incidentName","severity","status","createdtime"]),
-     ("alerts", ["alertId","incidentId","machineId","detectionSource","firstActivity"]),
-     ("ioc", ["incidentId","type","value"])
+     ("incidents", ["incidentId","incidentName","severity","status","createdtime","timestamp"]),
+     ("alerts", ["alertId","incidentId","machineId","detectionSource","firstActivity","timestamp"]),
+     ("ioc", ["incidentId","type","value","timestamp"])
 )
 def execute():
     if __name__ == "__main__":

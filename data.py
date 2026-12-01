@@ -1,5 +1,5 @@
 import requests
-import time
+import time;import datetime
 import os
 from dotenv import load_dotenv
 class DataGrab:
@@ -10,6 +10,7 @@ class DataGrab:
         self.alertlist = []
         self.incidentlist = []
         self.ioclist = []
+        self.timestamp = datetime.datetime.now().strftime("%d, %m. %Y %H:%M:%S")
 
     def get_token(self):
         try:
@@ -46,20 +47,21 @@ class DataGrab:
                     url = 0
         except Exception as error:
             print(f"[Error] {error}")
-
     def Create_List(self):
         for incident in self.response["value"]:
             self.incidentlist.append([incident.get("incidentId"),
             incident.get("incidentName"),
             incident.get("severity",""),
             incident.get("status",""),
-            incident.get("createdTime",""),])
+            incident.get("createdTime",""),
+            self.timestamp])
             for alert in incident["alerts"]:
                 self.alertlist.append([alert.get("alertId",""),
                 incident.get("incidentId",""),
                 alert.get("machineId",""),
                 alert.get("detectionSource",""),
-                alert.get("firstActivity","")])
+                alert.get("firstActivity",""),
+                self.timestamp])
                 for entity_type, entity_values in alert["entities"].items():
                     for item in entity_values:
-                        self.ioclist.append([incident.get("incidentId",""),entity_type, item])
+                        self.ioclist.append([incident.get("incidentId",""),entity_type, item,self.timestamp])
