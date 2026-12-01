@@ -1,5 +1,12 @@
 from data import DataGrab as Data
 from database import Database
+import logging
+
+#DEBUG -> INFO -> WARNING -> ERROR -> CRITICAL
+#Generisk log-fil | level = logging.DEBUG -> alle levels af logging bliver indsamlet
+logging.basicConfig(filename="Main.log", level=logging.DEBUG, 
+                    format="%(levelname)s | %(asctime)s | %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+
 data = Data()
 db = Database(
     "mandatory.db",data,

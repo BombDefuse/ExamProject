@@ -1,5 +1,6 @@
 import sqlite3 as sql
 import pprint
+import logging
 class Database:
     def __init__(self,database_name,data_instance,*tables):
         self.data = data_instance
@@ -11,7 +12,7 @@ class Database:
             CREATE TABLE IF NOT EXISTS {name} (
                 {', '.join(f'{col} TEXT NOT NULL' for col in columns)},
                 UNIQUE ({', '.join(unique_words)}))"""
-            print(f"Created table: {name}")
+            logging.info(f"Created table: {name}")
             self.cursor.execute(self.query)
             self.conn.commit()
     def Write_Database(self):
@@ -24,7 +25,7 @@ class Database:
             self.cursor.executemany("INSERT OR IGNORE INTO ioc (incidentId, type, value, timestamp) VALUES (?, ?, ?,?)", self.data.ioclist)
             self.conn.commit()
         except Exception as e:
-            self.print(f"UPS/ERROR: {e}")
+            logging.exception(f"UPS/ERROR: {e}")
             self.conn.rollback()
         finally:
             self.conn.close()
