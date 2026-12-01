@@ -17,3 +17,13 @@ class Database:
         pprint.pprint(len(self.data.alertlist))
         pprint.pprint(len(self.data.incidentlist))
         pprint.pprint(len(self.data.ioclist))
+        try:
+            self.cursor.executemany("INSERT OR IGNORE INTO incidents (incidentId, incidentName, severity, status, createdtime) VALUES (?, ?, ?, ?, ?)", self.data.incidentlist)
+            self.cursor.executemany("INSERT OR IGNORE INTO alerts (alertId, incidentId, machineId, detectionSource, firstActivity) VALUES (?, ?, ?, ?, ?)", self.data.alertlist)
+            self.cursor.executemany("INSERT OR IGNORE INTO ioc (incidentId, type, value) VALUES (?, ?, ?)", self.data.ioclist)
+            self.conn.commit()
+        except Exception as e:
+            self.print(f"UPS/ERROR: {e}")
+            self.conn.rollback()
+        finally:
+            self.conn.close()
