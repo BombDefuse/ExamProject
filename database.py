@@ -12,7 +12,6 @@ class Database:
                 CREATE TABLE IF NOT EXISTS {name} (
                     {', '.join(f'{col} TEXT NOT NULL' for col in columns)})"""
                 print(f"Created table: {name}")
-                print(self.query)
                 self.cursor.execute(self.query)
             else:
                 self.query = f"""
@@ -20,7 +19,6 @@ class Database:
                     {', '.join(f'{col} TEXT NOT NULL' for col in columns)},
                     UNIQUE ({', '.join(columns)}))"""
                 print(f"Created table: {name}")
-                print(self.query)
                 self.cursor.execute(self.query)
         self.conn.commit()
     def Write_Database(self):

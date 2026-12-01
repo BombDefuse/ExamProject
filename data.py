@@ -15,27 +15,26 @@ class DataGrab:
         try:
             self.token = requests.post(f"{self.link}/api/auth/token", json={"email":self.email}).json()["token"]
         except Exception as error:
-            print(f"[Error] {error}")
+            print(f"[Key Error] {error}")
 
     def get_incidents(self):
         try:
             url = f"{self.link}/api/incidents?$top=100&$skip=0"
             while url:
-                for attempts in range(4):
+                for _ in range(4):
                     response = requests.get(url,headers={"Authorization": f"Bearer {self.token}"})
                     if response.status_code != 200:
                         print(f"[Error] API returned {response.status_code}")
-                        pass
-                    self.response = response.json()#Needs to swap to json here to recieve status code
-                    self.Create_List()
-                    self.next_link = self.response.get("@odata.nextLink")
-                    if self.next_link:
-                        url = f"{self.link}{self.next_link}"
                     else:
-                        url = 0
+                        break
+                self.response = response.json()#Needs to swap to json here to recieve status code
+                self.Create_List()
+                self.next_link = self.response.get("@odata.nextLink")
+                if self.next_link:
+                    url = f"{self.link}{self.next_link}"
                     time.sleep(2.5)
-            else:
-                print(f"[Error] Maximum tries of {attempts} reached")
+                else:
+                    url = 0
         except Exception as error:
             print(f"[Error] {error}")
 
