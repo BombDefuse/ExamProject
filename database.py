@@ -16,9 +16,9 @@ class Database:
             self.cursor.execute(self.query)
             self.conn.commit()
     def Write_Database(self):
-        pprint.pprint(len(self.data.alertlist))
-        pprint.pprint(len(self.data.incidentlist))
-        pprint.pprint(len(self.data.ioclist))
+        logging.info(len(self.data.alertlist))
+        logging.info(len(self.data.incidentlist))
+        logging.info(len(self.data.ioclist))
         try:
             self.cursor.executemany("INSERT OR IGNORE INTO incidents (incidentId, incidentName, severity, status, createdtime, timestamp) VALUES (?,?, ?, ?, ?, ?)", self.data.incidentlist)
             self.cursor.executemany("INSERT OR IGNORE INTO alerts (alertId, incidentId, machineId, detectionSource, firstActivity, timestamp) VALUES (?, ?, ?, ?,?, ?)", self.data.alertlist)
