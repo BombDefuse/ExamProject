@@ -31,14 +31,15 @@ class DataGrab:
                         break
                 self.response = response.json()#Needs to swap to json here to recieve status code
                 #Progress bar
-                if self.response["pagination"].get("skip") == 0:
+                try:
+                    self.response["pagination"].get("skip") == 0
+                except Exception as e:
                     pass
-                else:
-                    self.percent = self.response["pagination"].get("skip")/self.response.get("@odata.count")
-                    self.bar_length = 30
-                    filled = int(self.bar_length * self.percent)
-                    bar = "*" * filled + " "* (self.bar_length - filled)
-                    print(f"\rProgress: [{bar}]{round(self.percent*100,2)}%", end="", flush=True)
+                self.percent = self.response["pagination"].get("skip")/self.response.get("@odata.count")
+                self.bar_length = 30
+                filled = int(self.bar_length * self.percent)
+                bar = "*" * filled + " "* (self.bar_length - filled)
+                print(f"\rProgress: [{bar}]{round(self.percent*100,2)}%", end="", flush=True)
                 self.Create_List()
                 self.next_link = self.response.get("@odata.nextLink")
                 if self.next_link:
