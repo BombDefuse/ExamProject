@@ -15,6 +15,7 @@ class Database:
             logging.info(f"Created table: {name}")
             self.cursor.execute(self.query)
             self.conn.commit()
+    
     def Write_Database(self):
         logging.info(len(self.data.alertlist))
         logging.info(len(self.data.incidentlist))

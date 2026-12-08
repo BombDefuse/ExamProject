@@ -48,3 +48,33 @@ DEBUG | 2026-12-01 16:02:47 | Starting new HTTP connection (1): 164.90.176.250:8
 DEBUG | 2026-12-01 16:02:47 | http://164.90.176.250:80 "GET /api/incidents?$skip=1900&$top=100 HTTP/1.1" 200 297279
 DEBUG | 2026-12-01 16:02:50 | Starting new HTTP connection (1): 164.90.176.250:80
 DEBUG | 2026-12-01 16:02:50 | http://164.90.176.250:80 "GET /api/incidents?$skip=2000&$top=100 HTTP/1.1" 200 159199
+INFO | 2026-12-08 09:46:43 | Created table: incidents
+INFO | 2026-12-08 09:46:43 | Created table: alerts
+INFO | 2026-12-08 09:46:43 | Created table: ioc
+DEBUG | 2026-12-08 09:46:43 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:43 | http://164.90.176.250:80 "POST /api/auth/token HTTP/1.1" 200 335
+DEBUG | 2026-12-08 09:46:43 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:44 | http://164.90.176.250:80 "GET /api/incidents?$top=100&$skip=0 HTTP/1.1" 200 300367
+DEBUG | 2026-12-08 09:46:47 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:47 | http://164.90.176.250:80 "GET /api/incidents?$skip=100&$top=100 HTTP/1.1" 200 286366
+DEBUG | 2026-12-08 09:46:49 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:50 | http://164.90.176.250:80 "GET /api/incidents?$skip=200&$top=100 HTTP/1.1" 200 300622
+DEBUG | 2026-12-08 09:46:52 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:53 | http://164.90.176.250:80 "GET /api/incidents?$skip=300&$top=100 HTTP/1.1" 200 280813
+DEBUG | 2026-12-08 09:46:55 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:56 | http://164.90.176.250:80 "GET /api/incidents?$skip=400&$top=100 HTTP/1.1" 200 297422
+DEBUG | 2026-12-08 09:46:58 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:46:59 | http://164.90.176.250:80 "GET /api/incidents?$skip=500&$top=100 HTTP/1.1" 200 289384
+DEBUG | 2026-12-08 09:47:01 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:02 | http://164.90.176.250:80 "GET /api/incidents?$skip=600&$top=100 HTTP/1.1" 200 298813
+DEBUG | 2026-12-08 09:47:04 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:05 | http://164.90.176.250:80 "GET /api/incidents?$skip=700&$top=100 HTTP/1.1" 200 281433
+DEBUG | 2026-12-08 09:47:08 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:08 | http://164.90.176.250:80 "GET /api/incidents?$skip=800&$top=100 HTTP/1.1" 200 276260
+DEBUG | 2026-12-08 09:47:11 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:11 | http://164.90.176.250:80 "GET /api/incidents?$skip=900&$top=100 HTTP/1.1" 418 300
+WARNING | 2026-12-08 09:47:11 | [Error] API returned 418 retrying attempt 1 of 3
+DEBUG | 2026-12-08 09:47:11 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:11 | http://164.90.176.250:80 "GET /api/incidents?$skip=900&$top=100 HTTP/1.1" 200 270048
+DEBUG | 2026-12-08 09:47:14 | Starting new HTTP connection (1): 164.90.176.250:80
+DEBUG | 2026-12-08 09:47:14 | http://164.90.176.250:80 "GET /api/incidents?$skip=1000&$top=100 HTTP/1.1" 200 289749
