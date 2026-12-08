@@ -3,6 +3,7 @@ import time;import datetime
 import os
 from dotenv import load_dotenv
 import logging
+import base64
 class DataGrab:
     def __init__(self):
         load_dotenv(dotenv_path=".env")
@@ -27,6 +28,8 @@ class DataGrab:
                     response = requests.get(url,headers={"Authorization": f"Bearer {self.token}"})
                     if response.status_code != 200:
                         logging.warning(f"[Error] API returned {response.status_code} retrying attempt {attempt} of 3")
+                        if response.status_code == 418:
+                            print(f"\nEaster egg found: {base64.b64decode(response.text).decode("utf-8")}")
                     else:
                         break
                 self.response = response.json()#Needs to swap to json here to recieve status code

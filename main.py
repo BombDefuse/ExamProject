@@ -9,10 +9,10 @@ logging.basicConfig(filename="Main.log", level=logging.DEBUG,
 
 data = Data()
 db = Database(
-    "mandatory.db",data,
-     ("incidents", ["incidentId","incidentName","severity","status","createdtime","timestamp"]),
+    data,"mandatory.db",
+     (("incidents", ["incidentId","incidentName","severity","status","createdtime","timestamp"]),
      ("alerts", ["alertId","incidentId","machineId","detectionSource","firstActivity","timestamp"]),
-     ("ioc", ["incidentId","type","value","timestamp"])
+     ("ioc", ["incidentId","type","value","timestamp"]))
 )
 def execute():
     if __name__ == "__main__":
@@ -21,5 +21,5 @@ def execute():
         db.Write_Database()
     else:
         print("Not Running on main instance")
-
+    
 execute()

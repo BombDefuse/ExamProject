@@ -2,7 +2,7 @@ import sqlite3 as sql
 import pprint
 import logging
 class Database:
-    def __init__(self,database_name,data_instance,*tables):
+    def __init__(self,data_instance,database_name,tables):
         self.data = data_instance
         self.conn = sql.connect(database_name)
         self.cursor = self.conn.cursor()
@@ -17,9 +17,9 @@ class Database:
             self.conn.commit()
     
     def Write_Database(self):
-        logging.info(len(self.data.alertlist))
-        logging.info(len(self.data.incidentlist))
-        logging.info(len(self.data.ioclist))
+        logging.info(f"Alerts: {len(self.data.alertlist)}")
+        logging.info(f"Incidents: {len(self.data.incidentlist)}")
+        logging.info(f"IOC: {len(self.data.ioclist)}")
         try:
             self.cursor.executemany("INSERT OR IGNORE INTO incidents (incidentId, incidentName, severity, status, createdtime, timestamp) VALUES (?,?, ?, ?, ?, ?)", self.data.incidentlist)
             self.cursor.executemany("INSERT OR IGNORE INTO alerts (alertId, incidentId, machineId, detectionSource, firstActivity, timestamp) VALUES (?, ?, ?, ?,?, ?)", self.data.alertlist)
