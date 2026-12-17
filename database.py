@@ -6,6 +6,7 @@ class Database:
         self.data = data_instance
         self.conn = sql.connect(database_name)
         self.cursor = self.conn.cursor()
+        #Bruger vores 3 lister som bliv givet fra vores arguments og laver SQL querries fra dem
         for name, columns in tables:
             unique_words = [col for col in columns if col != "timestamp"]
             self.query = f"""
@@ -20,6 +21,7 @@ class Database:
         logging.info(f"Alerts: {len(self.data.alertlist)}")
         logging.info(f"Incidents: {len(self.data.incidentlist)}")
         logging.info(f"IOC: {len(self.data.ioclist)}")
+        #Prøver at skrive alt data i vores SQL tables
         try:
             self.cursor.executemany("INSERT OR IGNORE INTO incidents (incidentId, incidentName, severity, status, createdtime, timestamp) VALUES (?,?, ?, ?, ?, ?)", self.data.incidentlist)
             self.cursor.executemany("INSERT OR IGNORE INTO alerts (alertId, incidentId, machineId, detectionSource, firstActivity, timestamp) VALUES (?, ?, ?, ?,?, ?)", self.data.alertlist)

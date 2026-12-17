@@ -6,7 +6,7 @@ import logging
 #Generisk log-fil | level = logging.DEBUG -> alle levels af logging bliver indsamlet
 logging.basicConfig(filename="Main.log", level=logging.DEBUG, 
                     format="%(levelname)s | %(asctime)s | %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
-
+#Laver en Data og Database Instance
 data = Data()
 db = Database(
     data,"mandatory.db",
@@ -15,6 +15,9 @@ db = Database(
      ("ioc", ["incidentId","type","value","timestamp"]))
 )
 def execute():
+    """
+    Kører alle vores Functioner i hvert Class instance
+    """
     if __name__ == "__main__":
         data.get_token()
         data.get_incidents()
